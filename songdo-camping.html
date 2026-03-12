@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인천 송도국제캠핑장 공식 홈페이지 | 캠핑 글램핑 카라반</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07111f;--navy-mid:#0e2137;--navy-light:#152d4a;--navy-glow:#1b3f6a;
+  --gold:#c8a84b;--gold-l:#e5c96e;--gold-p:#f4e4b0;
+  --w90:rgba(255,255,255,.9);--w70:rgba(255,255,255,.7);--w40:rgba(255,255,255,.4);
+  --w10:rgba(255,255,255,.07);
+  --ff-b:'Noto Serif KR',serif;--ff-d:'Cormorant Garamond',serif;--ff-c:'Cinzel',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff-b);background:var(--navy);color:#fff;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--gold);}
+a{text-decoration:none;color:inherit;}img{display:block;max-width:100%;}
+
+/* util */
+.eyebrow{font-family:var(--ff-c);font-size:10px;letter-spacing:5px;color:var(--gold);text-align:center;margin-bottom:14px;}
+.h2{font-family:var(--ff-d);font-size:clamp(34px,4vw,54px);font-weight:300;line-height:1.2;text-align:center;}
+.h2 em{font-style:italic;color:var(--gold-l);}
+.lead{text-align:center;max-width:600px;margin:14px auto 0;color:var(--w70);font-size:14px;line-height:2.1;}
+.divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.show{opacity:1;transform:none;}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}
+.d3{transition-delay:.3s!important}.d4{transition-delay:.4s!important}
+.btn-g{
+  display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--navy);font-family:var(--ff-b);font-size:13px;font-weight:700;
+  letter-spacing:2px;padding:15px 38px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  border:none;cursor:pointer;transition:all .35s;
+}
+.btn-g svg{width:15px;height:15px;}
+.btn-g:hover{box-shadow:0 8px 32px rgba(200,168,75,.45);transform:translateY(-2px);}
+.btn-o{
+  display:inline-flex;align-items:center;gap:9px;
+  background:transparent;border:1px solid rgba(200,168,75,.4);
+  color:var(--w90);font-family:var(--ff-b);font-size:13px;letter-spacing:2px;
+  padding:14px 38px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  cursor:pointer;transition:all .35s;
+}
+.btn-o:hover{border-color:var(--gold);color:var(--gold-l);background:rgba(200,168,75,.07);}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:20px 48px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:linear-gradient(to bottom,rgba(7,17,31,.96),transparent);
+  transition:padding .4s,background .4s,backdrop-filter .4s;}
+#nav.sc{padding:13px 48px;background:rgba(7,17,31,.97);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(200,168,75,.18);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:34px;filter:brightness(0) invert(1);}
+.nav-logo-fallback{font-family:var(--ff-c);font-size:11px;letter-spacing:2px;color:var(--gold-l);display:none;}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none;}
+.nav-links a{font-size:11.5px;letter-spacing:1.5px;color:var(--w70);transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;}
+.nav-links a:hover,.nav-links a:hover::after{color:var(--gold-l);transform:scaleX(1);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);
+  font-family:var(--ff-b);font-size:11.5px;font-weight:700;letter-spacing:1.5px;
+  padding:10px 22px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:all .3s;}
+.nav-cta:hover{box-shadow:0 4px 20px rgba(200,168,75,.4);transform:translateY(-1px);}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;}
+.hbg span{display:block;width:24px;height:1.5px;background:var(--gold-l);}
+.mob{display:none;position:fixed;inset:0;z-index:999;background:rgba(7,17,31,.98);
+  backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:34px;}
+.mob.on{display:flex;}
+.mob a{font-family:var(--ff-d);font-size:28px;font-weight:300;color:var(--w70);letter-spacing:2px;transition:color .3s;}
+.mob a:hover{color:var(--gold-l);}
+.mob-x{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--w40);font-size:26px;cursor:pointer;}
+
+/* ── HERO ── */
+#hero{height:100vh;min-height:660px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.slides{position:absolute;inset:0;}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;}
+.slide.on{opacity:1;}
+.slide::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(7,17,31,.52) 0%,rgba(7,17,31,.25) 40%,rgba(7,17,31,.78) 100%);}
+.hero-lgrad{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,17,31,.55),transparent 60%);z-index:1;}
+.hero-c{position:relative;z-index:2;text-align:center;max-width:840px;padding:0 24px;}
+.h-eye{font-family:var(--ff-c);font-size:10px;letter-spacing:6px;color:var(--gold);margin-bottom:22px;
+  animation:fup .9s ease .2s both;}
+.h-eye::before,.h-eye::after{content:'◆';font-size:6px;opacity:.6;margin:0 14px;vertical-align:middle;}
+.h-title{font-family:var(--ff-d);font-size:clamp(50px,8vw,96px);font-weight:300;line-height:1.08;
+  animation:fup .9s ease .35s both;}
+.h-title em{font-style:italic;color:var(--gold-l);display:block;}
+.h-sub{font-size:clamp(12px,1.5vw,15px);letter-spacing:5px;color:var(--w70);margin:18px 0 38px;animation:fup .9s ease .5s both;}
+.h-desc{font-size:14px;line-height:2.1;color:var(--w70);max-width:520px;margin:0 auto 44px;animation:fup .9s ease .65s both;}
+.h-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fup .9s ease .8s both;}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:7px;animation:fup .9s ease 1.1s both;}
+.hero-scroll span{font-family:var(--ff-c);font-size:8px;letter-spacing:4px;color:var(--gold);opacity:.7;}
+.sbar{width:1px;height:42px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 1.6s ease-in-out infinite;}
+.dots{position:absolute;right:36px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px;}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s;}
+.dot.on{background:var(--gold);transform:scale(1.4);}
+@keyframes fup{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes sp{0%,100%{opacity:.3;transform:scaleY(.7);}50%{opacity:1;transform:scaleY(1);}}
+
+/* ── GOLD STRIP ── */
+.gstrip{background:linear-gradient(135deg,#b89432,var(--gold),#d4b55a,#b89432);
+  padding:15px 40px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.gstrip-i{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:1.5px;}
+.gstrip-i svg{width:16px;height:16px;}
+
+/* ── ABOUT ── */
+#about{padding:108px 40px;background:linear-gradient(180deg,var(--navy),var(--navy-mid));position:relative;overflow:hidden;}
+#about::before{content:'';position:absolute;top:-80px;right:-100px;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,168,75,.05),transparent 70%);}
+.about-g{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-imgs{position:relative;}
+.ab-main{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(200,168,75,.18);}
+.ab-thumb{position:absolute;bottom:-26px;right:-26px;width:52%;aspect-ratio:1;object-fit:cover;
+  border:3px solid var(--navy);box-shadow:0 12px 36px rgba(0,0,0,.5);}
+.ab-frame{position:absolute;top:-12px;left:-12px;right:12px;bottom:12px;border:1px solid rgba(200,168,75,.22);pointer-events:none;}
+.ab-badge{position:absolute;top:-18px;right:calc(52% - 18px);
+  background:linear-gradient(135deg,var(--gold),#b89432);width:96px;height:96px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy);
+  box-shadow:0 8px 28px rgba(200,168,75,.3);}
+.ab-badge strong{font-family:var(--ff-c);font-size:22px;line-height:1;}
+.ab-badge span{font-size:7.5px;letter-spacing:1px;margin-top:3px;}
+.about-tx .eyebrow,.about-tx .h2,.about-tx .divider{text-align:left;margin-left:0;}
+.about-tx .h2{font-size:clamp(30px,3.5vw,46px);}
+.about-tx p{font-size:14px;line-height:2.2;color:var(--w70);margin-top:18px;}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:38px;border-top:1px solid rgba(200,168,75,.18);padding-top:30px;}
+.ab-stat{text-align:center;}
+.ab-stat+.ab-stat{border-left:1px solid rgba(200,168,75,.12);}
+.st-n{font-family:var(--ff-c);font-size:26px;color:var(--gold-l);}
+.st-u{font-size:12px;color:var(--gold-l);}
+.st-l{font-size:10px;color:var(--w40);letter-spacing:1.5px;margin-top:5px;}
+
+/* ── FACILITIES ── */
+#fac{padding:96px 40px;background:var(--navy-mid);}
+.fac-link{display:flex;align-items:center;gap:8px;font-family:var(--ff-c);font-size:9.5px;letter-spacing:3px;
+  color:var(--gold);justify-content:center;margin-bottom:52px;transition:opacity .3s;}
+.fac-link:hover{opacity:.7;}
+.fac-link svg{width:13px;height:13px;}
+.fac-g{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-width:1080px;margin:0 auto;}
+.fac-c{background:var(--w10);border:1px solid rgba(200,168,75,.09);padding:30px 14px 26px;text-align:center;
+  transition:all .35s;position:relative;overflow:hidden;}
+.fac-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s;}
+.fac-c:hover{background:rgba(200,168,75,.06);border-color:rgba(200,168,75,.28);}
+.fac-c:hover::before{transform:scaleX(1);}
+.fac-ico{width:40px;height:40px;margin:0 auto 13px;background:rgba(200,168,75,.1);border-radius:50%;
+  border:1px solid rgba(200,168,75,.18);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.fac-nm{font-size:11px;color:var(--w70);letter-spacing:.3px;line-height:1.5;}
+.fac-s{font-size:9px;color:var(--gold);margin-top:3px;letter-spacing:.8px;}
+
+/* ── SITES ── */
+#sites{padding:96px 0;background:var(--navy);}
+#sites .hd{padding:0 40px 56px;}
+.sites-g{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+.sc-wrap{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;}
+.sc-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease;}
+.sc-wrap:hover .sc-img{transform:scale(1.06);}
+.sc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,17,31,.95) 0%,rgba(7,17,31,.25) 60%,transparent 100%);transition:background .4s;}
+.sc-wrap:hover .sc-ov{background:linear-gradient(to top,rgba(7,17,31,.97) 0%,rgba(7,17,31,.5) 55%,rgba(7,17,31,.1) 100%);}
+.sc-body{position:absolute;bottom:0;left:0;right:0;padding:26px 20px;transform:translateY(48px);transition:transform .4s ease;}
+.sc-wrap:hover .sc-body{transform:none;}
+.sc-n{font-family:var(--ff-c);font-size:8.5px;letter-spacing:4px;color:var(--gold);margin-bottom:8px;}
+.sc-t{font-family:var(--ff-d);font-size:clamp(20px,1.8vw,26px);font-weight:300;color:#fff;margin-bottom:13px;line-height:1.25;}
+.sc-ams{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px;opacity:0;transition:opacity .4s .05s;}
+.sc-wrap:hover .sc-ams{opacity:1;}
+.sc-am{font-size:9.5px;color:var(--w70);background:rgba(255,255,255,.06);border:1px solid rgba(200,168,75,.18);padding:3px 8px;}
+.sc-lk{display:inline-flex;align-items:center;gap:6px;font-family:var(--ff-c);font-size:9px;letter-spacing:3px;
+  color:var(--gold);border-bottom:1px solid rgba(200,168,75,.4);padding-bottom:2px;opacity:0;transition:opacity .4s .1s;}
+.sc-lk svg{width:11px;height:11px;}
+.sc-wrap:hover .sc-lk{opacity:1;}
+/* fallback gradient bgs */
+.sb1{background:linear-gradient(160deg,#0e2a42,#1a3d5c 50%,#0a1e30);}
+.sb2{background:linear-gradient(160deg,#1a2c40,#0f2238 50%,#152840);}
+.sb3{background:linear-gradient(160deg,#0c2236,#193455 50%,#0a1d30);}
+.sb4{background:linear-gradient(160deg,#0f2845,#1e3d60 50%,#0c2035);}
+.sb5{background:linear-gradient(160deg,#122038,#1c3858 50%,#0e2235);}
+
+/* ── CHECKIN ── */
+#checkin{padding:96px 40px;background:linear-gradient(135deg,var(--navy-mid),var(--navy-glow) 50%,var(--navy-mid));position:relative;overflow:hidden;}
+#checkin::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,168,75,.07),transparent 70%);}
+.ci-inner{max-width:880px;margin:0 auto;}
+.ci-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
+.ci-box{background:rgba(255,255,255,.04);border:1px solid rgba(200,168,75,.14);padding:42px 28px;text-align:center;position:relative;}
+.ci-box::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:2px;background:var(--gold);}
+.ci-ico{font-size:30px;margin-bottom:18px;}
+.ci-lbl{font-family:var(--ff-c);font-size:8.5px;letter-spacing:4px;color:var(--gold);margin-bottom:12px;}
+.ci-val{font-family:var(--ff-d);font-size:clamp(22px,2.5vw,30px);font-weight:300;line-height:1.3;}
+.ci-val small{display:block;font-size:12px;color:var(--w40);margin-top:6px;font-family:var(--ff-b);}
+.ci-note{margin-top:28px;padding:18px 24px;background:rgba(200,168,75,.07);border:1px solid rgba(200,168,75,.18);
+  text-align:center;color:var(--gold-p);font-size:13px;line-height:1.8;}
+
+/* ── RESERVATION ── */
+#res{padding:96px 40px;background:var(--navy);}
+.res-inner{max-width:980px;margin:0 auto;}
+.res-g{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px;}
+.res-b{background:var(--w10);border:1px solid rgba(200,168,75,.11);padding:40px 34px;}
+.res-bt{font-family:var(--ff-c);font-size:10px;letter-spacing:4px;color:var(--gold);
+  padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(200,168,75,.18);}
+.res-l{list-style:none;}
+.res-li{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:13px;line-height:1.8;color:var(--w70);}
+.res-li:last-child{border-bottom:none;}
+.res-nn{flex-shrink:0;width:21px;height:21px;background:rgba(200,168,75,.14);border:1px solid rgba(200,168,75,.28);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-c);font-size:9.5px;color:var(--gold);margin-top:2px;}
+.res-cta{grid-column:1/-1;text-align:center;padding:44px;
+  background:linear-gradient(135deg,rgba(200,168,75,.08),rgba(200,168,75,.03));
+  border:1px solid rgba(200,168,75,.18);}
+.res-cta h3{font-family:var(--ff-d);font-size:clamp(28px,3vw,42px);font-weight:300;margin-bottom:14px;}
+.res-cta h3 em{font-style:italic;color:var(--gold-l);}
+.res-cta p{font-size:13.5px;color:var(--w70);margin-bottom:26px;line-height:2;}
+
+/* ── GALLERY ── */
+#gallery{padding:96px 0;background:var(--navy-mid);}
+#gallery .hd{padding:0 40px 44px;}
+.gal-g{display:grid;grid-template-columns:repeat(5,1fr);}
+.gal-c{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;}
+.gal-c img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gal-c:hover img{transform:scale(1.08);}
+.gal-ov{position:absolute;inset:0;background:rgba(7,17,31,0);display:flex;align-items:center;justify-content:center;transition:background .3s;}
+.gal-c:hover .gal-ov{background:rgba(7,17,31,.55);}
+.gal-ic{font-family:var(--ff-c);font-size:9.5px;letter-spacing:3px;color:var(--gold);
+  border:1px solid var(--gold);padding:8px 16px;opacity:0;transform:scale(.85);transition:all .3s;}
+.gal-c:hover .gal-ic{opacity:1;transform:scale(1);}
+.gal-foot{text-align:center;padding:28px 0 0;font-family:var(--ff-c);font-size:10px;letter-spacing:4px;}
+.gal-foot a{color:var(--gold);transition:opacity .3s;}
+.gal-foot a:hover{opacity:.7;}
+
+/* ── CONTACT ── */
+#contact{padding:96px 40px;background:var(--navy);}
+.ct-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.ct-tx .eyebrow,.ct-tx .h2,.ct-tx .divider{text-align:left;margin-left:0;}
+.ct-tx .h2{font-size:clamp(28px,3.5vw,44px);}
+.ct-tx p{font-size:14px;color:var(--w70);line-height:2.1;margin-top:18px;}
+.ct-items{margin-top:36px;}
+.ct-i{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:flex-start;}
+.ct-i:first-child{border-top:1px solid rgba(255,255,255,.05);}
+.ct-ico{width:42px;height:42px;flex-shrink:0;background:rgba(200,168,75,.1);
+  border:1px solid rgba(200,168,75,.18);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.ct-lbl{font-family:var(--ff-c);font-size:8.5px;letter-spacing:3px;color:var(--gold);margin-bottom:4px;}
+.ct-val{font-size:13.5px;color:var(--w90);}
+.ct-val a{color:var(--w90);transition:color .3s;}
+.ct-val a:hover{color:var(--gold-l);}
+.ct-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.ct-btn{display:flex;align-items:center;gap:7px;background:var(--w10);border:1px solid rgba(200,168,75,.18);
+  padding:10px 18px;font-size:12px;color:var(--w70);transition:all .3s;cursor:pointer;}
+.ct-btn:hover{border-color:var(--gold);color:var(--gold-l);background:rgba(200,168,75,.07);}
+.ct-map{background:var(--navy-mid);border:1px solid rgba(200,168,75,.14);height:360px;position:relative;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.ct-map-grid{position:absolute;inset:0;opacity:.08;
+  background-image:linear-gradient(rgba(200,168,75,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,75,.6) 1px,transparent 1px);
+  background-size:55px 55px;}
+.ct-map-body{text-align:center;position:relative;z-index:1;}
+.ct-map-pin{font-size:44px;margin-bottom:14px;}
+.ct-map-nm{font-family:var(--ff-c);font-size:10px;letter-spacing:3px;color:var(--gold);}
+.ct-map-ad{font-size:13px;color:var(--w70);margin-top:8px;line-height:1.8;}
+.ct-map-lk{display:inline-flex;align-items:center;gap:6px;margin-top:18px;
+  font-family:var(--ff-c);font-size:9px;letter-spacing:3px;color:var(--gold);
+  border-bottom:1px solid rgba(200,168,75,.4);padding-bottom:2px;transition:opacity .3s;}
+.ct-map-lk:hover{opacity:.7;}
+
+/* ── CTA ── */
+#cta{padding:100px 40px;
+  background:linear-gradient(135deg,var(--navy-mid),var(--navy-glow) 50%,var(--navy-mid));
+  position:relative;overflow:hidden;text-align:center;}
+#cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,168,75,.08),transparent 70%);}
+.cta-c{position:absolute;width:26px;height:26px;}
+.cta-tl{top:16px;left:16px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);}
+.cta-tr{top:16px;right:16px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);}
+.cta-bl{bottom:16px;left:16px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold);}
+.cta-br{bottom:16px;right:16px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);}
+#cta .h2{font-size:clamp(32px,5vw,58px);margin-bottom:14px;}
+#cta .lead{margin-bottom:40px;}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{background:#040c16;padding:58px 40px 30px;border-top:1px solid rgba(200,168,75,.11);}
+.ft-g{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;
+  padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.05);}
+.ft-logo img{height:30px;filter:brightness(0) invert(1);margin-bottom:14px;}
+.ft-logo-nm{font-family:var(--ff-c);font-size:11px;letter-spacing:2px;color:var(--gold-l);}
+.ft-tag{font-size:11.5px;color:var(--w40);line-height:2;margin-top:11px;}
+.ft-soc{display:flex;gap:9px;margin-top:20px;}
+.ft-s{width:32px;height:32px;background:var(--w10);border:1px solid rgba(200,168,75,.14);
+  display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .3s;cursor:pointer;}
+.ft-s:hover{border-color:var(--gold);background:rgba(200,168,75,.1);}
+.ft-col h4{font-family:var(--ff-c);font-size:9px;letter-spacing:3.5px;color:var(--gold);margin-bottom:17px;}
+.ft-col ul{list-style:none;}
+.ft-col li{margin-bottom:8px;}
+.ft-col a{font-size:12px;color:var(--w40);transition:color .3s;}
+.ft-col a:hover{color:var(--gold-l);}
+.ft-bot{max-width:1080px;margin:26px auto 0;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px;}
+.ft-biz{font-size:10.5px;color:rgba(255,255,255,.22);line-height:2.1;}
+.ft-biz strong{display:block;color:rgba(255,255,255,.32);}
+.ft-leg{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;}
+.ft-leg a{font-size:10.5px;color:rgba(255,255,255,.22);transition:color .3s;}
+.ft-leg a:hover{color:rgba(255,255,255,.45);}
+
+/* ── FLOAT ── */
+.flt{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:90;display:none;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);
+  font-family:var(--ff-b);font-size:13px;font-weight:700;letter-spacing:2px;
+  padding:15px 50px;box-shadow:0 8px 30px rgba(200,168,75,.5);white-space:nowrap;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .fac-g{grid-template-columns:repeat(4,1fr);}
+  .sites-g{grid-template-columns:repeat(3,1fr);}
+  .ft-g{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  .about-g,.ct-inner,.res-g{grid-template-columns:1fr;gap:44px;}
+  .ab-thumb{display:none;}
+  .ci-g{grid-template-columns:1fr;}
+  .gal-g{grid-template-columns:repeat(3,1fr);}
+  .sites-g{grid-template-columns:repeat(2,1fr);}
+  .fac-g{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+  #nav{padding:14px 20px;}
+  #nav.sc{padding:10px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hbg{display:flex;}
+  #about,#fac,#checkin,#res,#contact,#cta,footer{padding-left:20px;padding-right:20px;}
+  #fac{padding-left:20px;padding-right:20px;}
+  .fac-g{grid-template-columns:repeat(2,1fr);}
+  .sites-g{grid-template-columns:1fr 1fr;}
+  .sc-wrap{aspect-ratio:auto;min-height:300px;}
+  .sc-body{transform:none;}
+  .sc-ams,.sc-lk{opacity:1;}
+  .gal-g{grid-template-columns:repeat(2,1fr);}
+  .ft-g{grid-template-columns:1fr;gap:28px;}
+  .ft-bot{flex-direction:column;}
+  .flt{display:block;}
+  #cta{padding-bottom:110px;}
+  .dots{display:none;}
+  .gstrip{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ░░ NAV ░░ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/656439990d42980cae767cc9_%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EC%BA%A0%ED%95%91%EC%9E%A5_%EB%A1%9C%EA%B3%A0.png" alt="로고" id="navLogoImg">
+    <div class="nav-logo-fallback" id="navLogoFb">송도국제캠핑장</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">시설안내</a></li>
+    <li><a href="#sites">사이트</a></li>
+    <li><a href="#checkin">이용안내</a></li>
+    <li><a href="#gallery">갤러리</a></li>
+    <li><a href="#contact">오시는 길</a></li>
+  </ul>
+  <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="nav-cta">예약하기</a>
+  <button class="hbg" id="hbg" aria-label="메뉴"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <button class="mob-x" id="mobX">✕</button>
+  <a href="#about"   onclick="closeMob()">시설안내</a>
+  <a href="#sites"   onclick="closeMob()">사이트</a>
+  <a href="#checkin" onclick="closeMob()">이용안내</a>
+  <a href="#gallery" onclick="closeMob()">갤러리</a>
+  <a href="#contact" onclick="closeMob()">오시는 길</a>
+  <a href="https://tickets.interpark.com/goods/24005552" target="_blank"
+     style="color:var(--gold-l);border:1px solid var(--gold);padding:12px 38px;
+            font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;">예약하기</a>
+</div>
+
+<!-- ░░ HERO ░░ -->
+<section id="hero">
+  <div class="slides">
+    <div class="slide on" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565775e3bab343494db8ebc_%5BP%5DSongdo_Landing_Main7.jpg')"></div>
+    <div class="slide"    style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c30a333ce296847c5_%5BP%5DSongdo_Landing_Main1.jpg')"></div>
+    <div class="slide"    style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565753f7307f8a2333d9585_%5BP%5DSongdo_Landing_Main5.jpg')"></div>
+    <div class="slide"    style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c0c72506b341b720a_%5BP%5DSongdo_Landing_Main2.jpg')"></div>
+    <div class="slide"    style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c30a0adc10492757d_%5BP%5DSongdo_Landing_Main3.jpg')"></div>
+  </div>
+  <div class="hero-lgrad"></div>
+
+  <div class="hero-c">
+    <div class="h-eye">인천 연수구 송도동 · Incheon Int. Camp Site</div>
+    <h1 class="h-title">Camping &amp; Glamping<em>Caravan</em></h1>
+    <div class="h-sub">자연과 가까운 힐링 캠핑</div>
+    <p class="h-desc">
+      송도 끝자락의 바다와 접해있는 곳에 위치한 송도국제캠핑장은<br>
+      서울 근교의 캠핑장중 가장 자연과 가까운 캠핑장입니다.<br>
+      모든 사이트에서 보이는 바다 조망과 15,000여평의 조경은<br>
+      완벽한 힐링을 제공합니다.
+    </p>
+    <div class="h-btns">
+      <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="btn-g">
+        예약하기
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </a>
+      <a href="#about" class="btn-o">시설 안내</a>
+    </div>
+  </div>
+
+  <div class="dots" id="dots">
+    <div class="dot on" data-i="0"></div>
+    <div class="dot"    data-i="1"></div>
+    <div class="dot"    data-i="2"></div>
+    <div class="dot"    data-i="3"></div>
+    <div class="dot"    data-i="4"></div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="sbar"></div>
+  </div>
+</section>
+
+<!-- GOLD STRIP -->
+<div class="gstrip">
+  <div class="gstrip-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>프리미엄 캠핑사이트</div>
+  <div class="gstrip-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>바다 조망 전 사이트</div>
+  <div class="gstrip-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22l1-2.3A4.49,4.49,0,0,0,8,20C19,20 22,3 22,3,21,6 14,7.25 17,8Z"/></svg>15,000여평 조경</div>
+  <div class="gstrip-i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 10h-2v7h2v-7zm6 0h-2v7h2v-7zm8.5 9H2v2h19v-2zm-2.5-9h-2v7h2v-7zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg>전화 1566-0156</div>
+</div>
+
+<!-- ░░ ABOUT ░░ -->
+<section id="about">
+  <div class="about-g">
+    <div class="about-imgs reveal">
+      <img class="ab-main" src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737cd750204ffa4a028d_%5BP%5DSongdo_Landing_Main4.jpg" alt="송도국제캠핑장 전경">
+      <img class="ab-thumb" src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c5e7b3f872f3dc013_%5BP%5DSongdo_Landing_Main6.jpg" alt="캠핑장 전경 2">
+      <div class="ab-frame"></div>
+      <div class="ab-badge"><strong>No.1</strong><span>INCHEON<br>CAMPING</span></div>
+    </div>
+
+    <div class="about-tx reveal d2">
+      <div class="eyebrow" style="text-align:left;">INCHEON · SONGDO CAMPING</div>
+      <h2 class="h2" style="text-align:left;">자연과 가까운<br><em>힐링 캠핑</em></h2>
+      <div class="divider" style="margin-left:0;"></div>
+      <p>
+        송도 끝자락의 바다와 접해있는 곳에 위치한 송도국제캠핑장은
+        서울 근교의 캠핑장중 가장 자연과 가까운 캠핑장입니다.
+        모든 사이트에서 보이는 바다 조망과 15,000여평의 조경은
+        완벽한 힐링을 제공합니다.
+      </p>
+      <p>
+        또한 여름에는 수영장을, 겨울에는 눈놀이 시설을 제공하여 즐길거리가 가득합니다.
+        고객에게 안전하고, 청결한 서비스를 제공하기 위해 15명의 필드 관리직원과
+        인터파크 홈스토리에서 관리하며 매일 깨끗한 침구류로 교체합니다.
+      </p>
+      <div class="ab-stats">
+        <div class="ab-stat"><div class="st-n">15,000<span class="st-u">여평</span></div><div class="st-l">조경 면적</div></div>
+        <div class="ab-stat"><div class="st-n">15<span class="st-u">명</span></div><div class="st-l">전문 관리직원</div></div>
+        <div class="ab-stat"><div class="st-n">365</div><div class="st-l">연중 운영</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FACILITIES ░░ -->
+<section id="fac">
+  <div class="eyebrow reveal">공용 시설</div>
+  <h2 class="h2 reveal d1">편의 <em>시설 안내</em></h2>
+  <div class="divider reveal d2"></div>
+
+  <a href="https://songdocamping.com/common" target="_blank" class="fac-link reveal d2">
+    상세정보 보기
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+  </a>
+
+  <div class="fac-g">
+    <div class="fac-c reveal">    <div class="fac-ico">🏪</div><div class="fac-nm">이마트24</div></div>
+    <div class="fac-c reveal d1"> <div class="fac-ico">🤖</div><div class="fac-nm">배달로봇</div></div>
+    <div class="fac-c reveal d2"> <div class="fac-ico">🚿</div><div class="fac-nm">샤워실</div></div>
+    <div class="fac-c reveal d3"> <div class="fac-ico">🚻</div><div class="fac-nm">화장실</div></div>
+    <div class="fac-c reveal d4"> <div class="fac-ico">🚰</div><div class="fac-nm">개수대</div></div>
+    <div class="fac-c reveal">    <div class="fac-ico">📦</div><div class="fac-nm">전자레인지</div></div>
+    <div class="fac-c reveal d1"> <div class="fac-ico">♻️</div><div class="fac-nm">분리수거장</div></div>
+    <div class="fac-c reveal d2"> <div class="fac-ico">🛝</div><div class="fac-nm">놀이터</div></div>
+    <div class="fac-c reveal d3"> <div class="fac-ico">🏊</div><div class="fac-nm">어린이수영장<div class="fac-s">여름 한정</div></div></div>
+    <div class="fac-c reveal d4"> <div class="fac-ico">💦</div><div class="fac-nm">발물놀이터<div class="fac-s">여름 한정</div></div></div>
+    <div class="fac-c reveal">    <div class="fac-ico">🅿️</div><div class="fac-nm">주차장</div></div>
+    <div class="fac-c reveal d1"> <div class="fac-ico">⚡</div><div class="fac-nm">전기시설<div class="fac-s">600W</div></div></div>
+  </div>
+</section>
+
+<!-- ░░ SITES ░░ -->
+<section id="sites">
+  <div class="hd">
+    <div class="eyebrow reveal">ACCOMMODATION TYPES</div>
+    <h2 class="h2 reveal d1">사이트 <em>종류</em></h2>
+    <div class="divider reveal d2"></div>
+    <p class="lead reveal d2">5가지 프리미엄 캠핑 타입 중 나에게 맞는 최고의 경험을 선택하세요</p>
+  </div>
+
+  <div class="sites-g">
+    <div class="sc-wrap reveal">
+      <div class="sc-img sb1" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c30a333ce296847c5_%5BP%5DSongdo_Landing_Main1.jpg')"></div>
+      <div class="sc-ov"></div>
+      <div class="sc-body">
+        <div class="sc-n">01 · AUTO CAMPING</div>
+        <div class="sc-t">오토캠핑 데크</div>
+        <div class="sc-ams">
+          <span class="sc-am">데크</span><span class="sc-am">전기시설 600W</span>
+        </div>
+        <a href="https://songdocamping.com/autocamp" target="_blank" class="sc-lk">상세정보<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sc-wrap reveal d1">
+      <div class="sc-img sb2" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c0c72506b341b720a_%5BP%5DSongdo_Landing_Main2.jpg')"></div>
+      <div class="sc-ov"></div>
+      <div class="sc-body">
+        <div class="sc-n">02 · CARAVAN S</div>
+        <div class="sc-t">유럽 카라반<small style="font-size:13px;opacity:.7;display:block;"> 2~3인</small></div>
+        <div class="sc-ams">
+          <span class="sc-am">침대</span><span class="sc-am">수건</span><span class="sc-am">아웃도어키친</span><span class="sc-am">화로대</span><span class="sc-am">바베큐</span>
+        </div>
+        <a href="https://songdocamping.com/euro-s" target="_blank" class="sc-lk">상세정보<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sc-wrap reveal d2">
+      <div class="sc-img sb3" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737c30a0adc10492757d_%5BP%5DSongdo_Landing_Main3.jpg')"></div>
+      <div class="sc-ov"></div>
+      <div class="sc-body">
+        <div class="sc-n">03 · CARAVAN L</div>
+        <div class="sc-t">유럽 카라반<small style="font-size:13px;opacity:.7;display:block;"> 4~5인</small></div>
+        <div class="sc-ams">
+          <span class="sc-am">침대</span><span class="sc-am">수건</span><span class="sc-am">아웃도어키친</span><span class="sc-am">화로대</span><span class="sc-am">바베큐</span>
+        </div>
+        <a href="https://songdocamping.com/euro-l" target="_blank" class="sc-lk">상세정보<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sc-wrap reveal d3">
+      <div class="sc-img sb4" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565737cd750204ffa4a028d_%5BP%5DSongdo_Landing_Main4.jpg')"></div>
+      <div class="sc-ov"></div>
+      <div class="sc-body">
+        <div class="sc-n">04 · FIXED CARAVAN</div>
+        <div class="sc-t">정박형 카라반</div>
+        <div class="sc-ams">
+          <span class="sc-am">침대</span><span class="sc-am">수건</span><span class="sc-am">화장실</span><span class="sc-am">샤워실</span><span class="sc-am">취사</span><span class="sc-am">화로대</span><span class="sc-am">바베큐</span>
+        </div>
+        <a href="https://songdocamping.com/caravan" target="_blank" class="sc-lk">상세정보<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sc-wrap reveal d4">
+      <div class="sc-img sb5" style="background-image:url('https://cdn.prod.website-files.com/65641b090eedb971ae49da92/6565753f7307f8a2333d9585_%5BP%5DSongdo_Landing_Main5.jpg')"></div>
+      <div class="sc-ov"></div>
+      <div class="sc-body">
+        <div class="sc-n">05 · GLAMPING</div>
+        <div class="sc-t">글램핑</div>
+        <div class="sc-ams">
+          <span class="sc-am">침대</span><span class="sc-am">수건</span><span class="sc-am">취사</span><span class="sc-am">화로대</span><span class="sc-am">바베큐</span>
+        </div>
+        <a href="https://songdocamping.com/glamping" target="_blank" class="sc-lk">상세정보<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:48px 20px 0;">
+    <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="btn-g" style="font-size:14px;padding:17px 48px;">
+      지금 예약하기<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ░░ CHECKIN ░░ -->
+<section id="checkin">
+  <div class="ci-inner">
+    <div class="eyebrow reveal">NOTICE</div>
+    <h2 class="h2 reveal d1">이용 <em>유의사항</em></h2>
+    <div class="divider reveal d2"></div>
+    <div class="ci-g">
+      <div class="ci-box reveal">
+        <div class="ci-ico">🏕</div>
+        <div class="ci-lbl">CHECK IN · 오토캠핑</div>
+        <div class="ci-val">14:00 ~ 20:00<small>오토캠핑 사이트 입실</small></div>
+      </div>
+      <div class="ci-box reveal d1">
+        <div class="ci-ico">✨</div>
+        <div class="ci-lbl">CHECK IN · 카라반 / 글램핑</div>
+        <div class="ci-val">15:00 ~ 20:00<small>카라반 및 글램핑 입실</small></div>
+      </div>
+      <div class="ci-box reveal d2">
+        <div class="ci-ico">🌅</div>
+        <div class="ci-lbl">CHECK OUT · 전체</div>
+        <div class="ci-val">오전 11:00<small>시간 엄수</small></div>
+      </div>
+    </div>
+    <div class="ci-note reveal d3">
+      ⚠️ <strong>체크아웃 시간 이후 퇴실 시 추가금액(20,000원)이 부과됩니다.</strong><br>
+      카라반, 글램핑 입실 전 물품보증금 20,000원(현금) 또는 신분증 예치 필요 (퇴실 시 반환)
+    </div>
+  </div>
+</section>
+
+<!-- ░░ RESERVATION ░░ -->
+<section id="res">
+  <div class="res-inner">
+    <div class="eyebrow reveal">RESERVATION</div>
+    <h2 class="h2 reveal d1">예약 <em>안내</em></h2>
+    <div class="divider reveal d2"></div>
+    <div class="res-g">
+      <div class="res-b reveal">
+        <div class="res-bt">예약 안내사항</div>
+        <ul class="res-l">
+          <li class="res-li"><div class="res-nn">1</div><div>매월 20일 11:00 익월 예약이 개시됩니다. (당월 예약은 월중 상시 접수 가능)</div></li>
+          <li class="res-li"><div class="res-nn">2</div><div>예약 진행 시 20분 이내 사용료 결제가 완료되지 않으면 자동 취소됩니다. (카드결제만 가능)</div></li>
+          <li class="res-li"><div class="res-nn">3</div><div>예약 시 캠핑인원과 입차 차량번호(1대만 가능)를 반드시 기재해 주시기 바랍니다.</div></li>
+          <li class="res-li"><div class="res-nn">4</div><div>오토캠핑 데크, 캠핑데크, 카라반, 글램핑 인원 초과 시 추가 요금이 부과됩니다.</div></li>
+          <li class="res-li"><div class="res-nn">5</div><div>객실 사용료, 추가요금, 배치도 및 빈 객실 안내 등 세부사항은 예약하기 페이지에서 확인 가능합니다.</div></li>
+        </ul>
+      </div>
+      <div class="res-b reveal d1">
+        <div class="res-bt">이용 규정</div>
+        <ul class="res-l">
+          <li class="res-li"><div class="res-nn">✓</div><div>예약 페이지 내의 좌측 중단 <strong style="color:var(--gold-l);">상세정보 보기</strong> 내의 정보를 꼭 읽어주세요.</div></li>
+          <li class="res-li"><div class="res-nn">✓</div><div>이용 유의사항을 숙지하지 않을 경우 예약자에게 불이익이 있을 수 있습니다.</div></li>
+          <li class="res-li"><div class="res-nn">✓</div><div>1개의 예약 당 1대의 차량만 캠핑장 내 입차가 가능합니다.</div></li>
+          <li class="res-li"><div class="res-nn">✓</div><div>반려동물(개, 고양이 등)은 캠핑장 내 출입을 일체 금합니다. (글램핑, 카라반 포함)</div></li>
+          <li class="res-li"><div class="res-nn">✓</div><div>정숙 시간: 22:00 ~ 익일 07:00. 심한 소음은 삼가 주시기 바랍니다.</div></li>
+        </ul>
+      </div>
+      <div class="res-cta reveal d2">
+        <h3><em>지금 바로</em> 예약하기</h3>
+        <p>인터파크 티켓을 통해 편리하게 예약하실 수 있습니다.<br>세부 사항은 예약 페이지에서 확인하세요.</p>
+        <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="btn-g">
+          인터파크 예약 바로가기
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ GALLERY ░░ -->
+<section id="gallery">
+  <div class="hd">
+    <div class="eyebrow reveal">INSTAGRAM</div>
+    <h2 class="h2 reveal d1">갤러리</h2>
+    <div class="divider reveal d2"></div>
+  </div>
+  <div class="gal-g">
+    <div class="gal-c reveal">   <img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/65641b090eedb971ae49daf9_pexels-cottonbro-5358785.jpg"  alt="g1" loading="lazy"><div class="gal-ov"><div class="gal-ic">VIEW</div></div></div>
+    <div class="gal-c reveal d1"><img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/65641b090eedb971ae49dafc_pexels-cottonbro-5364786.jpg"  alt="g2" loading="lazy"><div class="gal-ov"><div class="gal-ic">VIEW</div></div></div>
+    <div class="gal-c reveal d2"><img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/65641b090eedb971ae49dafd_pexels-cottonbro-5364972.jpg"  alt="g3" loading="lazy"><div class="gal-ov"><div class="gal-ic">VIEW</div></div></div>
+    <div class="gal-c reveal d3"><img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/65641b090eedb971ae49dafa_pexels-cottonbro-5359324.jpg"  alt="g4" loading="lazy"><div class="gal-ov"><div class="gal-ic">VIEW</div></div></div>
+    <div class="gal-c reveal d4"><img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/65641b090eedb971ae49dafb_pexels-cottonbro-5359328.jpg"  alt="g5" loading="lazy"><div class="gal-ov"><div class="gal-ic">VIEW</div></div></div>
+  </div>
+  <div class="gal-foot"><a href="https://instagram.com/songdo_camping" target="_blank">@songdo_camping · Instagram에서 더 보기 →</a></div>
+</section>
+
+<!-- ░░ CONTACT ░░ -->
+<section id="contact">
+  <div class="ct-inner">
+    <div>
+      <div class="ct-tx">
+        <div class="eyebrow reveal" style="text-align:left;">CONTACT & LOCATION</div>
+        <h2 class="h2 reveal d1" style="text-align:left;">찾아오시는<br><em>길</em></h2>
+        <div class="divider reveal d2" style="margin-left:0;"></div>
+        <p class="reveal d2">궁금한 내용이 있으시면 언제든지<br>아래 연락처로 연락 주세요.</p>
+      </div>
+      <div class="ct-items">
+        <div class="ct-i reveal d2">
+          <div class="ct-ico">📞</div>
+          <div><div class="ct-lbl">PHONE</div><div class="ct-val"><a href="tel:1566-0156">1566-0156</a></div></div>
+        </div>
+        <div class="ct-i reveal d3">
+          <div class="ct-ico">✉️</div>
+          <div><div class="ct-lbl">EMAIL</div><div class="ct-val"><a href="mailto:info@songdocamping.com">info@songdocamping.com</a></div></div>
+        </div>
+        <div class="ct-i reveal d3">
+          <div class="ct-ico">📍</div>
+          <div><div class="ct-lbl">ADDRESS</div><div class="ct-val">인천 연수구 지식기반로 60</div></div>
+        </div>
+      </div>
+      <div class="ct-btns reveal d4">
+        <a href="https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EC%BA%A0%ED%95%91%EC%9E%A5/place/1719130464?placePath=%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue" target="_blank" class="ct-btn">📍 네이버 지도</a>
+        <a href="https://instagram.com/songdo_camping" target="_blank" class="ct-btn">📸 Instagram</a>
+        <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="ct-btn">🎟 인터파크 예약</a>
+      </div>
+    </div>
+
+    <div class="ct-map reveal d1">
+      <div class="ct-map-grid"></div>
+      <div class="ct-map-body">
+        <div class="ct-map-pin">📍</div>
+        <div class="ct-map-nm">송도국제캠핑장</div>
+        <div class="ct-map-ad">인천광역시 연수구<br>지식기반로 60 (송도동)</div>
+        <a href="https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EC%BA%A0%ED%95%91%EC%9E%A5/place/1719130464?placePath=%3Fentry%3Dpll%26from%3Dnx%26fromNxList%3Dtrue&placeSearchOption=entry%3Dpll%26fromNxList%3Dtrue" target="_blank" class="ct-map-lk">네이버 지도에서 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CTA ░░ -->
+<section id="cta">
+  <div class="cta-c cta-tl"></div><div class="cta-c cta-tr"></div>
+  <div class="cta-c cta-bl"></div><div class="cta-c cta-br"></div>
+  <div class="eyebrow reveal">RESERVATION</div>
+  <h2 class="h2 reveal d1">지금 바로<br><em>예약하세요</em></h2>
+  <div class="divider reveal d2"></div>
+  <p class="lead reveal d2">바다 조망, 15,000여평 조경, 캠핑·글램핑·카라반까지.<br>인천 송도에서 가장 가까운 자연 속 힐링을 경험하세요.</p>
+  <div class="cta-row reveal d3">
+    <a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="btn-g" style="font-size:14px;padding:18px 50px;">
+      인터파크 예약하기<svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px;"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </a>
+    <a href="tel:1566-0156" class="btn-o" style="font-size:14px;padding:17px 50px;">📞 1566-0156</a>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <div class="ft-g">
+    <div>
+      <div class="ft-logo">
+        <img src="https://cdn.prod.website-files.com/65641b090eedb971ae49da92/656439990d42980cae767cc9_%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EC%BA%A0%ED%95%91%EC%9E%A5_%EB%A1%9C%EA%B3%A0.png" alt="logo" onerror="this.style.display='none'">
+        <div class="ft-logo-nm">송도국제캠핑장</div>
+      </div>
+      <div class="ft-tag">송도 끝자락의 바다와 접해있는<br>서울 근교 가장 자연과 가까운 캠핑장.</div>
+      <div class="ft-soc">
+        <a href="https://instagram.com/songdo_camping" target="_blank" class="ft-s" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>NAVIGATION</h4>
+      <ul>
+        <li><a href="#about">시설안내</a></li>
+        <li><a href="#sites">사이트 종류</a></li>
+        <li><a href="#checkin">이용안내</a></li>
+        <li><a href="#res">예약안내</a></li>
+        <li><a href="#gallery">갤러리</a></li>
+        <li><a href="#contact">오시는 길</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>SITES</h4>
+      <ul>
+        <li><a href="https://songdocamping.com/autocamp" target="_blank">오토캠핑 데크</a></li>
+        <li><a href="https://songdocamping.com/euro-s" target="_blank">유럽 카라반 (2~3인)</a></li>
+        <li><a href="https://songdocamping.com/euro-l" target="_blank">유럽 카라반 (4~5인)</a></li>
+        <li><a href="https://songdocamping.com/caravan" target="_blank">정박형 카라반</a></li>
+        <li><a href="https://songdocamping.com/glamping" target="_blank">글램핑</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>CONTACT</h4>
+      <ul>
+        <li><a href="tel:1566-0156">📞 1566-0156</a></li>
+        <li><a href="mailto:info@songdocamping.com">✉️ info@songdocamping.com</a></li>
+        <li><a href="https://tickets.interpark.com/goods/24005552" target="_blank">🎟 인터파크 예약</a></li>
+        <li><a href="https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%EA%B5%AD%EC%A0%9C%EC%BA%A0%ED%95%91%EC%9E%A5/place/1719130464" target="_blank">📍 네이버 지도</a></li>
+        <li><a href="https://instagram.com/songdo_camping" target="_blank">📸 @songdo_camping</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ft-bot">
+    <div class="ft-biz">
+      <strong>(주)아이에스모빌리티</strong>
+      대표 민인주 &nbsp;|&nbsp; 주소 서울특별시 강서구 양천로57길 10-10, 1층 &nbsp;|&nbsp; 사업자등록번호 106-86-18549<br>
+      <strong>(주)송캠파크앤리조트</strong>
+      대표 양기훈 &nbsp;|&nbsp; 주소 인천광역시 연수구 지식기반로 60(송도동)<br>
+      사업자등록번호 135-87-02566 &nbsp;|&nbsp; 대표전화 1566-0156
+    </div>
+    <div class="ft-leg">
+      <a href="https://songdocamping.com/terms-of-use" target="_blank">이용약관</a>
+      <a href="https://songdocamping.com/privacy-policy" target="_blank">개인정보처리방침</a>
+      <span style="font-size:10.5px;color:rgba(255,255,255,.18);">Copyright © 2024 송도국제캠핑장. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Float -->
+<a href="https://tickets.interpark.com/goods/24005552" target="_blank" class="flt">🎟 지금 예약하기</a>
+
+<script>
+/* NAV */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60),{passive:true});
+
+/* Logo fallback */
+document.getElementById('navLogoImg').onerror=function(){this.style.display='none';document.getElementById('navLogoFb').style.display='block';};
+
+/* Hamburger */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob'),mobX=document.getElementById('mobX');
+hbg.onclick=()=>mob.classList.add('on');
+mobX.onclick=()=>mob.classList.remove('on');
+function closeMob(){mob.classList.remove('on');}
+
+/* Slideshow */
+const slides=[...document.querySelectorAll('.slide')];
+const dots=[...document.querySelectorAll('.dot')];
+let cur=0,tm;
+function goTo(i){slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');dots[cur].classList.add('on');}
+function next(){goTo((cur+1)%slides.length);}
+function reset(){clearInterval(tm);tm=setInterval(next,4500);}
+dots.forEach(d=>d.addEventListener('click',()=>{goTo(+d.dataset.i);reset();}));
+reset();
+
+/* Reveal */
+const els=document.querySelectorAll('.reveal');
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');}}),{threshold:.08}).observe||
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');}}),{threshold:.08});
+const io2=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');}}),{threshold:.08});
+els.forEach(el=>io2.observe(el));
+</script>
+</body>
+</html>
